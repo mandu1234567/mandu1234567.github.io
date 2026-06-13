@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mandeep Singh Pathania — Cloud & DevOps Engineer</title>
+<style>
+:root{
+  --bg:#0b0f14;
+  --panel:#11161d;
+  --line:#1f2933;
+  --text:#d6dee6;
+  --muted:#7d8b99;
+  --accent:#39ff88;
+  --accent2:#5ab0ff;
+  --mono: 'JetBrains Mono', 'Fira Code', monospace;
+  --sans: 'Inter', system-ui, sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:var(--sans);
+  line-height:1.6;
+}
+a{color:var(--accent2);text-decoration:none;}
+a:hover{text-decoration:underline;}
+
+/* Layout */
+.wrap{max-width:980px;margin:0 auto;padding:0 24px;}
+header{
+  border-bottom:1px solid var(--line);
+  position:sticky;top:0;background:rgba(11,15,20,0.85);backdrop-filter:blur(8px);
+  z-index:10;
+}
+nav{display:flex;justify-content:space-between;align-items:center;padding:18px 0;}
+.logo{font-family:var(--mono);font-weight:700;color:var(--accent);font-size:1.1rem;}
+.logo span{color:var(--muted);}
+nav ul{display:flex;gap:28px;list-style:none;font-family:var(--mono);font-size:0.9rem;}
+
+/* Hero */
+.hero{padding:90px 0 60px;}
+.eyebrow{
+  font-family:var(--mono);color:var(--accent);font-size:0.85rem;
+  letter-spacing:0.15em;text-transform:uppercase;margin-bottom:14px;
+}
+.hero h1{font-size:3rem;font-weight:800;letter-spacing:-0.02em;margin-bottom:14px;}
+.hero h1 .grad{
+  background:linear-gradient(90deg,var(--accent),var(--accent2));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hero p{color:var(--muted);max-width:620px;font-size:1.05rem;margin-bottom:28px;}
+.btns{display:flex;gap:14px;flex-wrap:wrap;}
+.btn{
+  font-family:var(--mono);font-size:0.9rem;padding:12px 22px;border-radius:6px;
+  border:1px solid var(--line);transition:all .2s;
+}
+.btn.primary{background:var(--accent);color:#06120a;font-weight:700;border-color:var(--accent);}
+.btn.primary:hover{opacity:0.85;text-decoration:none;}
+.btn.ghost{color:var(--text);}
+.btn.ghost:hover{border-color:var(--accent2);text-decoration:none;}
+
+/* Terminal card */
+.terminal{
+  margin-top:50px;background:var(--panel);border:1px solid var(--line);
+  border-radius:10px;overflow:hidden;font-family:var(--mono);font-size:0.88rem;
+}
+.term-bar{
+  display:flex;gap:8px;padding:10px 14px;background:#0e1318;border-bottom:1px solid var(--line);
+}
+.dot{width:11px;height:11px;border-radius:50%;}
+.dot.r{background:#ff5f56;} .dot.y{background:#ffbd2e;} .dot.g{background:#27c93f;}
+.term-body{padding:20px;color:#9fb3c8;}
+.term-body .prompt{color:var(--accent);}
+.term-body .cmd{color:var(--text);}
+.term-body .out{color:var(--muted);}
+
+/* Sections */
+section{padding:70px 0;border-bottom:1px solid var(--line);}
+.section-head{display:flex;align-items:baseline;gap:14px;margin-bottom:34px;}
+.section-head .num{font-family:var(--mono);color:var(--accent);font-size:0.9rem;}
+.section-head h2{font-size:1.8rem;font-weight:700;}
+
+/* Skills grid */
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;}
+.skill-card{
+  background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:18px;
+}
+.skill-card h3{font-family:var(--mono);font-size:0.95rem;color:var(--accent2);margin-bottom:10px;}
+.skill-card .tags{display:flex;flex-wrap:wrap;gap:6px;}
+.skill-card .tags span{
+  font-family:var(--mono);font-size:0.72rem;background:#0e1318;border:1px solid var(--line);
+  padding:3px 8px;border-radius:4px;color:var(--muted);
+}
+
+/* Experience */
+.exp-item{
+  border-left:2px solid var(--line);padding-left:24px;margin-bottom:36px;position:relative;
+}
+.exp-item::before{
+  content:'';position:absolute;left:-6px;top:4px;width:10px;height:10px;border-radius:50%;
+  background:var(--accent);box-shadow:0 0 0 4px rgba(57,255,136,0.15);
+}
+.exp-item .role{font-weight:700;font-size:1.1rem;}
+.exp-item .meta{font-family:var(--mono);font-size:0.82rem;color:var(--muted);margin-bottom:10px;}
+.exp-item ul{margin-left:20px;color:#b8c4cf;font-size:0.95rem;}
+.exp-item li{margin-bottom:6px;}
+
+/* Projects */
+.proj-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;}
+.proj-card{
+  background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:22px;
+  transition:border-color .2s, transform .2s;
+}
+.proj-card:hover{border-color:var(--accent2);transform:translateY(-3px);}
+.proj-card h3{font-size:1.05rem;margin-bottom:10px;color:var(--text);}
+.proj-card p{color:var(--muted);font-size:0.92rem;margin-bottom:12px;}
+.proj-card .stack{display:flex;flex-wrap:wrap;gap:6px;}
+.proj-card .stack span{
+  font-family:var(--mono);font-size:0.7rem;color:var(--accent);border:1px solid var(--line);
+  padding:2px 7px;border-radius:4px;
+}
+
+/* Footer / contact */
+.contact{text-align:center;padding:80px 0;}
+.contact h2{font-size:2.2rem;margin-bottom:14px;}
+.contact p{color:var(--muted);margin-bottom:28px;}
+.contact .links{display:flex;justify-content:center;gap:30px;font-family:var(--mono);flex-wrap:wrap;}
+footer{text-align:center;color:var(--muted);font-family:var(--mono);font-size:0.8rem;padding:24px;}
+
+@media(max-width:640px){
+  .hero h1{font-size:2.1rem;}
+  nav ul{display:none;}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <nav>
+      <div class="logo">msp<span>@cloud:~$</span></div>
+      <ul>
+        <li><a href="#about">about</a></li>
+        <li><a href="#skills">skills</a></li>
+        <li><a href="#experience">experience</a></li>
+        <li><a href="#projects">projects</a></li>
+        <li><a href="#contact">contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" id="about">
+  <div class="wrap">
+    <div class="eyebrow">// Cloud & DevOps Engineer</div>
+    <h1>Mandeep Singh Pathania <br>builds <span class="grad">resilient cloud infrastructure</span>.</h1>
+    <p>
+      DevOps & Cloud Engineer focused on AWS-first infrastructure, Kubernetes (EKS),
+      and Infrastructure-as-Code with Terraform & CloudFormation. Currently expanding
+      multi-cloud expertise across GCP and Azure, with hands-on experience in
+      CI/CD automation, observability, and secure deployment pipelines.
+    </p>
+    <div class="btns">
+      <a class="btn primary" href="#contact">Get in touch</a>
+      <a class="btn ghost" href="https://github.com/mandu1234567" target="_blank">GitHub →</a>
+      <a class="btn ghost" href="https://linkedin.com/in/mandeep-singh-pathania" target="_blank">LinkedIn →</a>
+    </div>
+
+    <div class="terminal">
+      <div class="term-bar"><div class="dot r"></div><div class="dot y"></div><div class="dot g"></div></div>
+      <div class="term-body">
+        <div><span class="prompt">msp@cloud:~$</span> <span class="cmd">whoami</span></div>
+        <div class="out">cloud_devops_engineer_intern — AWS | Kubernetes | Terraform | CI/CD</div>
+        <div style="margin-top:10px;"><span class="prompt">msp@cloud:~$</span> <span class="cmd">cat focus.txt</span></div>
+        <div class="out">Primary: AWS (EC2, EKS, IAM, VPC, CloudWatch)</div>
+        <div class="out">Learning: GCP (Compute Engine, Cloud Storage) · Azure (fundamentals)</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="section-head"><span class="num">01</span><h2>Technical Skills</h2></div>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <h3>☁️ Cloud Platforms</h3>
+        <div class="tags">
+          <span>AWS: EC2</span><span>VPC</span><span>IAM</span><span>ALB</span><span>ASG</span>
+          <span>RDS</span><span>Route 53</span><span>CloudFront</span><span>Lambda</span><span>WAF</span>
+          <span>GCP (Learning)</span><span>Azure (Learning)</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h3>📦 IaC & Config Mgmt</h3>
+        <div class="tags">
+          <span>Terraform</span><span>CloudFormation</span><span>Ansible</span><span>IaC Best Practices</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h3>⎈ Kubernetes & Orchestration</h3>
+        <div class="tags">
+          <span>K8s</span><span>EKS</span><span>Helm</span><span>ArgoCD</span><span>RBAC</span>
+          <span>IRSA</span><span>Canary/Blue-Green</span><span>Probes</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h3>🔁 CI/CD & DevOps</h3>
+        <div class="tags">
+          <span>Jenkins</span><span>GitHub Actions</span><span>GitLab CI/CD</span><span>Docker</span>
+          <span>Git</span><span>Linux</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h3>📊 Monitoring & Observability</h3>
+        <div class="tags">
+          <span>Prometheus</span><span>Grafana</span><span>ELK</span><span>CloudWatch</span>
+          <span>CloudTrail</span><span>Dynatrace</span><span>PagerDuty</span><span>SNS</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h3>🐍 Scripting & Security</h3>
+        <div class="tags">
+          <span>Python</span><span>Bash</span><span>Disaster Recovery</span>
+          <span>High Availability</span><span>Vulnerability Mgmt</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="section-head"><span class="num">02</span><h2>Experience</h2></div>
+
+    <div class="exp-item">
+      <div class="role">Cloud DevOps Engineer Intern — Naresh I Technologies</div>
+      <div class="meta">Nov 2025 – Present · AWS-focused, gaining exposure to GCP & Azure</div>
+      <ul>
+        <li>Designed and deployed production-grade AWS infrastructure using Terraform and CloudFormation, focusing on VPC network isolation and IAM governance.</li>
+        <li>Architected EKS clusters with Helm, integrating Prometheus, Grafana, and ELK for monitoring and metrics collection.</li>
+        <li>Built CI/CD pipelines using Jenkins, GitHub Actions, and GitLab CI/CD for automated, reliable software delivery.</li>
+        <li>Configured Kubernetes RBAC and IRSA for secure pod-to-S3 access, embedding security best practices into the pipeline.</li>
+        <li>Implemented zero-downtime Canary and Blue-Green deployment strategies.</li>
+        <li>Used Ansible for configuration management and automated server provisioning.</li>
+        <li>Gaining hands-on exposure to GCP (Compute Engine, Cloud Storage, IAM) and Azure fundamentals as part of multi-cloud upskilling.</li>
+        <li>Automated operational and backup workflows using Python and Bash; managed incident response via PagerDuty and AWS CloudWatch/CloudTrail/SNS.</li>
+      </ul>
+    </div>
+
+    <div class="exp-item">
+      <div class="role">MERN Web Development Intern — Ducat India</div>
+      <div class="meta">Jan 2025 – Aug 2025</div>
+      <ul>
+        <li>Built scalable features for real-time MERN applications, focusing on backend API efficiency and database optimization.</li>
+        <li>Managed Git-based version control workflows and resolved merge conflicts in a collaborative environment.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="section-head"><span class="num">03</span><h2>Projects</h2></div>
+    <div class="proj-grid">
+      <div class="proj-card">
+        <h3>Kubernetes-Native Cloud Orchestration & Observability Platform</h3>
+        <p>EKS infrastructure for high concurrency with Helm-managed deployments, RBAC, IRSA for secure S3 access, liveness/readiness probes, and PVC-backed snapshot backups.</p>
+        <div class="stack"><span>EKS</span><span>Helm</span><span>RBAC</span><span>IRSA</span><span>Prometheus</span><span>Grafana</span><span>ELK</span></div>
+      </div>
+      <div class="proj-card">
+        <h3>AWS & GCP End-to-End Scalable Deployment</h3>
+        <p>Multi-cloud infrastructure provisioned via Terraform and CloudFormation with Auto Scaling Groups, load balancing, WAF, and Security Groups for high-concurrency, secure workloads.</p>
+        <div class="stack"><span>AWS</span><span>GCP</span><span>Terraform</span><span>ASG</span><span>WAF</span><span>ALB</span></div>
+      </div>
+      <div class="proj-card">
+        <h3>Infrastructure Modernization & Observability</h3>
+        <p>Migrated infrastructure to Terraform/CloudFormation with CloudFront and Route 53 for low-latency delivery; built telemetry suite with Prometheus, Grafana, ELK, Dynatrace, and PagerDuty alerting.</p>
+        <div class="stack"><span>CloudFront</span><span>Route 53</span><span>Dynatrace</span><span>PagerDuty</span></div>
+      </div>
+      <div class="proj-card">
+        <h3>Automated CI/CD DevOps Orchestration</h3>
+        <p>Enterprise-level pipelines using Jenkins and GitLab CI/CD for zero-downtime deployments, with Python/Bash scripts for provisioning and monitoring observability.</p>
+        <div class="stack"><span>Jenkins</span><span>GitLab CI</span><span>Python</span><span>Bash</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <h2>Let's build something reliable.</h2>
+    <p>Open to Cloud DevOps Engineer roles — AWS focused, multi-cloud capable.</p>
+    <div class="links">
+      <a href="mailto:mandeeppathania333@gmail.com">mandeeppathania333@gmail.com</a>
+      <a href="tel:7814129765">7814129765</a>
+      <a href="https://github.com/mandu1234567" target="_blank">GitHub</a>
+      <a href="https://linkedin.com/in/mandeep-singh-pathania" target="_blank">LinkedIn</a>
+    </div>
+  </div>
+</section>
+
+<footer>© 2026 Mandeep Singh Pathania — Built with HTML/CSS, deployed via GitHub Pages</footer>
+
+</body>
+</html>
